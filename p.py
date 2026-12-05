@@ -9,16 +9,28 @@ inaltime=20
 latime=20
 
 def tabla():
-    for i in range(inaltime):
+     for i in range(inaltime):
         for j in range(latime):
-            if [i,j] == mar: print('@', end=' ')
+             if [i,j] == mar: print('@', end=' ')
 
-            elif [i,j] in sarpe: print('O', end=' ')
-                        
-            elif i == 0 or i == 19 or j == 0 or j == 19:
+             elif [i,j] in sarpe: print('O', end=' ')
+                            
+             elif i == 0 or i == 19 or j == 0 or j == 19:
                 print('*', end=' ')
-            else: print(' ', end=' ')
+             else: print(' ', end=' ')
         print()
         
+while True:
+    tabla()
+    rand_cap=sarpe[0][0]
+    col_cap=sarpe[0][1]
 
-tabla()
+    tasta=input('Introduceti directia (w,a,s,d): ')
+    if tasta=='w': rand_cap=rand_cap-1
+    elif tasta=='s': rand_cap=rand_cap+1
+    elif tasta=='a': col_cap=col_cap-1
+    elif tasta=='d': col_cap=col_cap+1
+
+    cap=[rand_cap, col_cap]
+    sarpe.insert(0, cap)
+    sarpe.pop()
