@@ -46,6 +46,6 @@ while True:
     else:sarpe.pop()
 
     
-    if cap[0]==0 or cap[0]==19 or cap[1]==0 or cap[1]==19: 
+    if cap[0]==0 or cap[0]==19 or cap[1]==0 or cap[1]==19 or cap in sarpe[1:]: 
         print ("GAME OVER")
         break
