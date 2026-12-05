@@ -13,7 +13,8 @@ def tabla():
         for j in range(latime):
              if [i,j] == mar: print('@', end=' ')
 
-             elif [i,j] in sarpe: print('O', end=' ')
+             elif [i,j]==sarpe[0]: print('O', end=' ')
+             elif [i,j] in sarpe[1:] :print('o', end=' ')
                             
              elif i == 0 or i == 19 or j == 0 or j == 19:
                 print('*', end=' ')
@@ -30,7 +31,21 @@ while True:
     elif tasta=='s': rand_cap=rand_cap+1
     elif tasta=='a': col_cap=col_cap-1
     elif tasta=='d': col_cap=col_cap+1
+    else:continue
+
 
     cap=[rand_cap, col_cap]
-    sarpe.insert(0, cap)
-    sarpe.pop()
+    sarpe.insert(0, cap) 
+    
+
+    if cap==mar:
+        while mar in sarpe:
+            rand=random.randint(1,18)
+            coloana=random.randint(1,18)
+            mar=[rand, coloana]
+    else:sarpe.pop()
+
+    
+    if cap[0]==0 or cap[0]==19 or cap[1]==0 or cap[1]==19: 
+        print ("GAME OVER")
+        break
