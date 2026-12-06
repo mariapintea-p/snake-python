@@ -32,6 +32,9 @@ while True:
     elif tasta=='s' or tasta=='S': rand_cap=rand_cap+1
     elif tasta=='a' or tasta=='A': col_cap=col_cap-1
     elif tasta=='d' or tasta=='D': col_cap=col_cap+1
+    elif tasta=='q' or tasta=='Q':
+        print(f"Ai ieşit din joc. Scor final: {cnt}")
+        break
     else:continue
 
 
