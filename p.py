@@ -4,7 +4,7 @@ coloana=random.randint(1,18)
 mar=[rand, coloana]
 
 sarpe=[[10,10]]
-
+cnt = 0
 inaltime=20
 latime=20
 
@@ -39,6 +39,7 @@ while True:
     
 
     if cap==mar:
+        cnt += 1
         while mar in sarpe:
             rand=random.randint(1,18)
             coloana=random.randint(1,18)
@@ -47,5 +48,5 @@ while True:
 
     
     if cap[0]==0 or cap[0]==19 or cap[1]==0 or cap[1]==19 or cap in sarpe[1:]: 
-        print ("GAME OVER")
+        print (f"GAME OVER! Scor final: {cnt}")
         break
