@@ -28,10 +28,10 @@ while True:
     col_cap=sarpe[0][1]
 
     tasta=input('Introduceti directia (w,a,s,d): ')
-    if tasta=='w': rand_cap=rand_cap-1
-    elif tasta=='s': rand_cap=rand_cap+1
-    elif tasta=='a': col_cap=col_cap-1
-    elif tasta=='d': col_cap=col_cap+1
+    if tasta=='w' or tasta=='W': rand_cap=rand_cap-1
+    elif tasta=='s' or tasta=='S': rand_cap=rand_cap+1
+    elif tasta=='a' or tasta=='A': col_cap=col_cap-1
+    elif tasta=='d' or tasta=='D': col_cap=col_cap+1
     else:continue
 
 
