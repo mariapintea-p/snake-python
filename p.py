@@ -22,6 +22,7 @@ def tabla():
         print()
         
 while True:
+    print(f"Scor: {cnt}")
     tabla()
     rand_cap=sarpe[0][0]
     col_cap=sarpe[0][1]
