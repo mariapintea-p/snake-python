@@ -9,4 +9,7 @@ while ruleaza:
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             ruleaza=False
+
+    ecran.fill("purple")
+
 pygame.quit()
