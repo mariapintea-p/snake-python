@@ -49,7 +49,7 @@ while True:
 
     cap=[rand_cap, col_cap]
     sarpe.insert(0, cap) 
-    
+    sarpe.pop()
 
     if cap==mar:
         cnt += 1
