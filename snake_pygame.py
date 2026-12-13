@@ -5,6 +5,7 @@ pygame.init()
 ecran=pygame.display.set_mode((800,800))
 pygame.display.set_caption("Snake")
 ruleaza=True
+game_over=False
 
 ceas = pygame.time.Clock()
 dir_rand = 0
@@ -14,6 +15,8 @@ import random
 rand=random.randint(1,18)
 coloana=random.randint(1,18)
 mar=[rand, coloana]
+
+font=pygame.font.SysFont(None, 50)
 
 while ruleaza:
     for event in pygame.event.get():
@@ -33,18 +36,27 @@ while ruleaza:
             elif event.key == pygame.K_RIGHT:
                 dir_rand = 0
                 dir_col = 1
-
-    rand_cap=sarpe[0][0] + dir_rand
-    col_cap=sarpe[0][1] + dir_col
-    cap=[rand_cap, col_cap]
-    sarpe.insert(0, cap)
-    sarpe.pop()
+                
+    if not game_over:
+        rand_cap=sarpe[0][0] + dir_rand
+        col_cap=sarpe[0][1] + dir_col
+        cap=[rand_cap, col_cap]
+        sarpe.insert(0, cap)
+        sarpe.pop()
 
     ecran.fill("black")
     for bucata in sarpe:
         pygame.draw.rect(ecran, "green", (bucata[1]*40, bucata[0]*40, 40, 40))
 
     pygame.draw.circle(ecran, "red", (mar[1]*40+20, mar[0]*40+20), 20 )
+
+
+    if cap[0]<0 or cap[0]>19 or cap[1]<0 or cap[1]>19:
+        game_over=True
+    if game_over:
+        ecran.fill("black")
+        text=font.render(f"GAME OVER", True, "white")
+        ecran.blit(text, (300, 300))
 
     pygame.display.flip()
     ceas.tick(4)
