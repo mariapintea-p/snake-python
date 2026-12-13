@@ -36,13 +36,21 @@ while ruleaza:
             elif event.key == pygame.K_RIGHT:
                 dir_rand = 0
                 dir_col = 1
-                
+
     if not game_over:
         rand_cap=sarpe[0][0] + dir_rand
         col_cap=sarpe[0][1] + dir_col
         cap=[rand_cap, col_cap]
         sarpe.insert(0, cap)
-        sarpe.pop()
+
+        if cap==mar:
+            while mar in sarpe:
+                rand=random.randint(1,18)
+                coloana=random.randint(1,18)
+                mar=[rand, coloana]
+        else:sarpe.pop()
+
+    
 
     ecran.fill("black")
     for bucata in sarpe:
