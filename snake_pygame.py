@@ -55,10 +55,11 @@ while ruleaza:
     
 
     ecran.fill("black")
-    for bucata in sarpe:
-        pygame.draw.rect(ecran, "green", (bucata[1]*40, bucata[0]*40, 40, 40))
+    pygame.draw.rect(ecran, "darkgreen", (sarpe[0][1]*40, sarpe[0][0]*40, 40, 40))
+    for bucata in sarpe[1:]:
+        pygame.draw.rect(ecran, "darkgreen", (bucata[1]*40+2, bucata[0]*40+2, 35, 35))
 
-    pygame.draw.circle(ecran, "red", (mar[1]*40+20, mar[0]*40+20), 20 )
+    pygame.draw.circle(ecran, "darkred", (mar[1]*40+20, mar[0]*40+20), 20 )
 
 
     if cap[0]<0 or cap[0]>19 or cap[1]<0 or cap[1]>19:
