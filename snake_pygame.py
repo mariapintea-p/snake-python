@@ -17,6 +17,7 @@ coloana=random.randint(1,18)
 mar=[rand, coloana]
 
 font=pygame.font.SysFont(None, 50)
+cnt = 0
 
 while ruleaza:
     for event in pygame.event.get():
@@ -44,6 +45,7 @@ while ruleaza:
         sarpe.insert(0, cap)
 
         if cap==mar:
+            cnt += 1
             while mar in sarpe:
                 rand=random.randint(1,18)
                 coloana=random.randint(1,18)
@@ -64,7 +66,9 @@ while ruleaza:
     if game_over:
         ecran.fill("black")
         text=font.render(f"GAME OVER", True, "white")
+        text2=font.render(f"Scor final: {cnt}", True, "white")
         ecran.blit(text, (300, 300))
+        ecran.blit(text2, (300,400))
 
     pygame.display.flip()
     ceas.tick(4)
