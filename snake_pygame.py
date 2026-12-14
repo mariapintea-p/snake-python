@@ -63,6 +63,8 @@ while ruleaza:
 
     if cap[0]<0 or cap[0]>19 or cap[1]<0 or cap[1]>19:
         game_over=True
+    if cap in sarpe[1:]:
+        game_over=True
     if game_over:
         ecran.fill("black")
         text=font.render(f"GAME OVER", True, "white")
