@@ -18,6 +18,7 @@ mar=[rand, coloana]
 
 font=pygame.font.SysFont(None, 50)
 cnt = 0
+viteza = 3
 
 obstacole = [[4,4], [4,5], [4,6], [4,15], [5,15], [6,15], [13,4], [14,4], [15,4], [15,14], [15,15], [15,16]]
 while mar in sarpe or mar in obstacole:
@@ -52,6 +53,7 @@ while ruleaza:
 
         if cap==mar:
             cnt += 1
+            viteza += 1
             while mar in sarpe or mar in obstacole:
                 rand=random.randint(1,18)
                 coloana=random.randint(1,18)
@@ -81,6 +83,6 @@ while ruleaza:
         ecran.blit(text2, (300,400))
 
     pygame.display.flip()
-    ceas.tick(4)
+    ceas.tick(viteza)
 
 pygame.quit()
