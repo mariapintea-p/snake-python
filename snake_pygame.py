@@ -63,6 +63,9 @@ while ruleaza:
     
 
     ecran.fill("black")
+    scor=font.render(f"Scor: {cnt}", True, "white")
+    ecran.blit(scor, (10,10))
+
     pygame.draw.rect(ecran, "darkgreen", (sarpe[0][1]*40, sarpe[0][0]*40, 40, 40))
     for bucata in sarpe[1:]:
         pygame.draw.rect(ecran, "darkgreen", (bucata[1]*40+2, bucata[0]*40+2, 35, 35))
