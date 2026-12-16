@@ -21,6 +21,9 @@ cnt = 0
 viteza = 3
 
 obstacole = [[4,4], [4,5], [4,6], [4,15], [5,15], [6,15], [13,4], [14,4], [15,4], [15,14], [15,15], [15,16]]
+
+
+
 while mar in sarpe or mar in obstacole:
     rand=random.randint(1,18)
     coloana=random.randint(1,18)
@@ -54,10 +57,20 @@ while ruleaza:
         if cap==mar:
             cnt += 1
             viteza += 1
+
+        
             while mar in sarpe or mar in obstacole:
-                rand=random.randint(1,18)
-                coloana=random.randint(1,18)
-                mar=[rand, coloana]
+                        rand=random.randint(1,18)
+                        coloana=random.randint(1,18)
+                        mar=[rand, coloana]
+
+            obstacole2=[random.randint(1,18), random.randint(1,18)]
+            while obstacole2 in sarpe or obstacole2 in obstacole or obstacole==mar:
+                obstacole2=[random.randint(1,18), random.randint(1,18)]
+            obstacole.append(obstacole2)
+
+            
+            
         else:sarpe.pop()
 
     
@@ -72,6 +85,7 @@ while ruleaza:
     pygame.draw.circle(ecran, "darkred", (mar[1]*40+20, mar[0]*40+20), 20 )
     for obs in obstacole:
         pygame.draw.rect(ecran, "white", (obs[1]*40+5, obs[0]*40+5, 30, 30))
+    #pygame.draw.rect(ecran, "white", (obstacole2[1]*40+5, obstacole2[0]*40+5, 30, 30))
 
 
     if cap[0]<0 or cap[0]>19 or cap[1]<0 or cap[1]>19 or cap in obstacole:
